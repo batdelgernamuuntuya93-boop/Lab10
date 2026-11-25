@@ -9,10 +9,11 @@ void ht_insert(HashTable *p_hash, const Student x)
 {
         int h = ht_hash(x.id);
         Elm *p_elm = l_search(&p_hash->h[h], x.id);
-        if (p_elm == NULL)
+        if (p_elm == NULL) {
                 l_push_back(&p_hash->h[h], x);
+                p_hash->len++;
+        }
 }
-
 
 /*
   Хайш тооцоолох функц: `s` тэмдэгтэн цувааны хайшыг тооцоолоод,
@@ -20,9 +21,14 @@ void ht_insert(HashTable *p_hash, const Student x)
  */
 int ht_hash(const char s[])
 {
-        /*
-          Энд функцыг хэрэгжүүл
-        */
+        unsigned long hash = 0;
+
+        while (*s != '\0') {
+                hash = hash * 31 + (unsigned char)(*s);
+                s++;
+        }
+
+        return (int)(hash % HASH_TABLE_SIZE);
 }
 
 /*
@@ -54,9 +60,13 @@ void ht_init(HashTable *p_hash)
  */
 Student *ht_search(HashTable *p_hash, const char id[])
 {
-        /*
-          Энд функцыг хэрэгжүүл
-        */
+        int h = ht_hash(id);
+        Elm *p_elm = l_search(&p_hash->h[h], id);
+
+        if (p_elm == NULL)
+                return NULL;
+
+        return &p_elm->data;
 }
 
 /*
@@ -66,9 +76,14 @@ Student *ht_search(HashTable *p_hash, const char id[])
  */
 void ht_update(HashTable *p_hash, const Student x)
 {
-        /*
-          Энд функцыг хэрэгжүүл 
-        */
+        Student *p = ht_search(p_hash, x.id);
+
+        if (p != NULL) {
+                strcpy(p->ner, x.ner);
+                strcpy(p->ovog, x.ovog);
+        } else {
+                ht_insert(p_hash, x);
+        }
 }
 
 /*
@@ -77,9 +92,13 @@ void ht_update(HashTable *p_hash, const Student x)
  */
 void ht_del(HashTable *p_hash, const char id[])
 {
-        /*
-          Энд функцыг хэрэгжүүл 
-        */
+        int h = ht_hash(id);
+        Elm *p_elm = l_search(&p_hash->h[h], id);
+
+        if (p_elm != NULL) {
+                l_remove(&p_hash->h[h], p_elm);
+                p_hash->len--;
+        }
 }
 
 /*
@@ -93,6 +112,8 @@ void ht_release(HashTable *p_hash)
                         l_pop_front(&p_hash->h[i]);
         }
         free(p_hash->h);
+        p_hash->h = NULL;
+        p_hash->len = 0;
 }
 
 /*

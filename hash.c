@@ -1,10 +1,5 @@
 #include "DS.h"
 
-/*
-  Оюутны мэдээлэл оруулах функц: `p_hash`-ын зааж байгаа хайш хүснэгтэд
-  `x`-д хадгалсан оюутны мэдээллийг оруулна.
- */
-
 void ht_insert(HashTable *p_hash, const Student x)
 {
         int h = ht_hash(x.id);
@@ -14,11 +9,6 @@ void ht_insert(HashTable *p_hash, const Student x)
                 p_hash->len++;
         }
 }
-
-/*
-  Хайш тооцоолох функц: `s` тэмдэгтэн цувааны хайшыг тооцоолоод,
-  тооцоолсон хайшыг буцаах функц.
- */
 int ht_hash(const char s[])
 {
         unsigned long hash = 0;
@@ -30,11 +20,6 @@ int ht_hash(const char s[])
 
         return (int)(hash % HASH_TABLE_SIZE);
 }
-
-/*
-  Хайш хүснэгтийн утгуудыг эхлүүлэх функц:  Хайш хүснэгтийн бүх элементийн `head`, `tail` утгуудад
-  `NULL` оноох ёстой.
- */
 void ht_init(HashTable *p_hash)
 {
     int i;
@@ -53,11 +38,6 @@ void ht_init(HashTable *p_hash)
         p_hash->h[i].len = 0;
     }
 }
-
-/*
-  Хайх функц: `p_hash`-ыг зааж буй хайш хүснэгтээс `id`-тай оюутныг хайж,
-  олдсон оюутны хаягийг буцаах функц. Олдохгүй бол `NULL` хаяг буцаана.
- */
 Student *ht_search(HashTable *p_hash, const char id[])
 {
         int h = ht_hash(id);
@@ -68,12 +48,6 @@ Student *ht_search(HashTable *p_hash, const char id[])
 
         return &p_elm->data;
 }
-
-/*
-  Мэдээлэл өөрчлөх функц: `p_hash`-ыг зааж буй хайш хүснэгтээс `x.id`-аар
-  оюутныг хайж олоод, овог нэрийг `x.ner`, `x.ovog`-оор солино.
-  Олдохгүй бол `x` оюутныг шинээр оруулна.
- */
 void ht_update(HashTable *p_hash, const Student x)
 {
         Student *p = ht_search(p_hash, x.id);
@@ -85,11 +59,6 @@ void ht_update(HashTable *p_hash, const Student x)
                 ht_insert(p_hash, x);
         }
 }
-
-/*
-  Устгах функц: `p_hash`-ыг зааж буй хайш хүснэгтээс `id`-тай оюутныг хайж
-  олж устгана. Олдохгүй бол юу ч хийхгүй.
- */
 void ht_del(HashTable *p_hash, const char id[])
 {
         int h = ht_hash(id);
@@ -100,10 +69,6 @@ void ht_del(HashTable *p_hash, const char id[])
                 p_hash->len--;
         }
 }
-
-/*
-  Хайш хүснэгтийг чөлөөлөх: Ойн цоорхой үүсгэлгүй, бүх элементийг устган, хаягийг чөлөөлнө.
- */
 void ht_release(HashTable *p_hash)
 {
         int i;
@@ -115,10 +80,6 @@ void ht_release(HashTable *p_hash)
         p_hash->h = NULL;
         p_hash->len = 0;
 }
-
-/*
-  Оюутны мэдээллийг хэвлэх функц: `p`-ын зааж буй оюутны овог, нэр, ID-г хэвлэнэ.
- */
 void student_print(FILE *fout, const Student *p)
 {
         if (p == NULL)

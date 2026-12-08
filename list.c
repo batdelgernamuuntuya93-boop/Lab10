@@ -1,6 +1,5 @@
 #include "DS.h"
 
-/* p-ийн зааж буй List-д x утгыг төгсгөлд хийнэ */
 void l_push_back(List *p, Student x)
 {
 	Elm *newElm = (Elm *)malloc(sizeof(Elm));
@@ -24,10 +23,6 @@ void l_push_back(List *p, Student x)
 
 	p->size++;
 }
-
-/* p-ийн зааж буй List-д x утгыг эхэнд хийнэ
-   Бүх элементүүд нэг нэг байрлал хойшилно.
- */
 void l_push_front(List *p, Student x)
 {
 	Elm *newElm = (Elm *)malloc(sizeof(Elm));
@@ -40,12 +35,6 @@ void l_push_front(List *p, Student x)
 	p->head = newElm;
 	p->size++;
 }
-
-/*
-  p-ийн зааж буй List-д x утгыг pos байрлалд хийнэ
-  pos болон түүнээс хойшхи элементүүд нэг байрлал ухарна.
-  Тухайн байрлал List-ийн сүүлийн индексээс их бол төгсгөлд орно.
- */
 void l_insert(List *p, Student x, int pos)
 {
 	Elm *newElm;
@@ -83,11 +72,6 @@ void l_insert(List *p, Student x, int pos)
 	prev->next = newElm;
 	p->size++;
 }
-
-/*
-  p-ийн зааж буй List-н эхлэлээс гаргана.
-  List-ийн бүх элементүүд нэг нэг байрлал урагшилна
- */
 void l_pop_front(List *p)
 {
 	Elm *temp;
@@ -100,8 +84,6 @@ void l_pop_front(List *p)
 	free(temp);
 	p->size--;
 }
-
-/* p-ийн зааж буй List-н төгсгөлөөс гаргана */
 void l_pop_back(List *p)
 {
 	Elm *cur;
@@ -131,11 +113,6 @@ void l_pop_back(List *p)
 	free(cur);
 	p->size--;
 }
-
-/* p-ийн зааж буй List-н pos байрлалаас гаргана.
-   pos болон түүнээс хойшхи элементүүд нэг байрлал урагшилна.
-   pos байрлалаас гарах боломжгүй бол юу ч хийхгүй.
- */
 void l_erase(List *p, int pos)
 {
 	Elm *cur;
@@ -164,28 +141,16 @@ void l_erase(List *p, int pos)
 	free(cur);
 	p->size--;
 }
-
-/*
-  p-ийн зааж буй List-н утгуудыг хэвлэнэ.
-  Хамгийн эхний элементээс эхлэн дарааллаар, нэг мөрөнд
-  нэг л элемент хэвлэнэ.
- */
 void l_print(List *p)
 {
 	Elm *cur = p->head;
 
 	while (cur != NULL)
 	{
-		/* DS.h-д Student бүтцийн field-үүдийн дагуу өөрчилж болно */
 		printf("%s\n", cur->stu.id);
 		cur = cur->next;
 	}
 }
-
-/*
-  p-ийн зааж буй List-с id-тай оюутныг хайн олдсон хаягийг буцаана.
-  Олдохгүй бол NULL хаяг буцаана.
- */
 Elm *l_search(List *p, const char id[])
 {
 	Elm *cur = p->head;

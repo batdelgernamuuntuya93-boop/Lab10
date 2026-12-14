@@ -46,7 +46,7 @@ Student *ht_search(HashTable *p_hash, const char id[])
         if (p_elm == NULL)
                 return NULL;
 
-        return &p_elm->data;
+        return &p_elm->x;
 }
 void ht_update(HashTable *p_hash, const Student x)
 {
@@ -62,11 +62,18 @@ void ht_update(HashTable *p_hash, const Student x)
 void ht_del(HashTable *p_hash, const char id[])
 {
         int h = ht_hash(id);
-        Elm *p_elm = l_search(&p_hash->h[h], id);
+        List *list = &p_hash->h[h];
+        Elm *cur = list->head;
+        int pos = 0;
 
-        if (p_elm != NULL) {
-                l_remove(&p_hash->h[h], p_elm);
-                p_hash->len--;
+        while (cur != NULL) {
+                if (strcmp(cur->x.id, id) == 0) {
+                        l_erase(list, pos);
+                        p_hash->len--;
+                        return;
+                }
+                cur = cur->next;
+                pos++;
         }
 }
 void ht_release(HashTable *p_hash)

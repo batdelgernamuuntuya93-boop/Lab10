@@ -2,44 +2,38 @@
 
 void l_push_back(List *p, Student x)
 {
-	Elm *newElm = (Elm *)malloc(sizeof(Elm));
-	Elm *cur;
-
+	Elm *newElm = malloc(sizeof(Elm));
 	if (newElm == NULL)
 		return;
 
-	newElm->stu = x;
+	newElm->x = x;
 	newElm->next = NULL;
 
-	if (p->head == NULL)
+	if (p->tail == NULL)
 		p->head = newElm;
 	else
-	{
-		cur = p->head;
-		while (cur->next != NULL)
-			cur = cur->next;
-		cur->next = newElm;
-	}
+		p->tail->next = newElm;
 
-	p->size++;
+	p->tail = newElm;
+	p->len++;
 }
 void l_push_front(List *p, Student x)
 {
-	Elm *newElm = (Elm *)malloc(sizeof(Elm));
-
+	Elm *newElm = malloc(sizeof(Elm));
 	if (newElm == NULL)
 		return;
 
-	newElm->stu = x;
+	newElm->x = x;
 	newElm->next = p->head;
 	p->head = newElm;
-	p->size++;
+	if (p->tail == NULL)
+		p->tail = newElm;
+	p->len++;
 }
 void l_insert(List *p, Student x, int pos)
 {
 	Elm *newElm;
 	Elm *cur;
-	Elm *prev;
 	int i;
 
 	if (pos <= 0)
@@ -48,7 +42,7 @@ void l_insert(List *p, Student x, int pos)
 		return;
 	}
 
-	if (pos >= p->size)
+	if (pos >= p->len)
 	{
 		l_push_back(p, x);
 		return;
@@ -58,19 +52,16 @@ void l_insert(List *p, Student x, int pos)
 	if (newElm == NULL)
 		return;
 
-	newElm->stu = x;
+	newElm->x = x;
 	cur = p->head;
-	prev = NULL;
-
-	for (i = 0; i < pos && cur != NULL; i++)
+	for (i = 0; i < pos - 1; i++)
 	{
-		prev = cur;
 		cur = cur->next;
 	}
 
-	newElm->next = cur;
-	prev->next = newElm;
-	p->size++;
+	newElm->next = cur->next;
+	cur->next = newElm;
+	p->len++;
 }
 void l_pop_front(List *p)
 {
@@ -81,45 +72,42 @@ void l_pop_front(List *p)
 
 	temp = p->head;
 	p->head = p->head->next;
+	if (p->head == NULL)
+		p->tail = NULL;
 	free(temp);
-	p->size--;
+	p->len--;
 }
 void l_pop_back(List *p)
 {
 	Elm *cur;
-	Elm *prev;
 
 	if (p->head == NULL)
 		return;
 
-	if (p->head->next == NULL)
+	if (p->head == p->tail)
 	{
 		free(p->head);
 		p->head = NULL;
-		p->size--;
+		p->tail = NULL;
+		p->len--;
 		return;
 	}
 
 	cur = p->head;
-	prev = NULL;
-
-	while (cur->next != NULL)
-	{
-		prev = cur;
+	while (cur->next != p->tail)
 		cur = cur->next;
-	}
 
-	prev->next = NULL;
-	free(cur);
-	p->size--;
+	free(p->tail);
+	p->tail = cur;
+	p->tail->next = NULL;
+	p->len--;
 }
 void l_erase(List *p, int pos)
 {
 	Elm *cur;
-	Elm *prev;
 	int i;
 
-	if (p->head == NULL || pos < 0 || pos >= p->size)
+	if (p->head == NULL || pos < 0 || pos >= p->len)
 		return;
 
 	if (pos == 0)
@@ -129,17 +117,15 @@ void l_erase(List *p, int pos)
 	}
 
 	cur = p->head;
-	prev = NULL;
-
-	for (i = 0; i < pos; i++)
-	{
-		prev = cur;
+	for (i = 0; i < pos - 1; i++)
 		cur = cur->next;
-	}
 
-	prev->next = cur->next;
-	free(cur);
-	p->size--;
+	Elm *removed = cur->next;
+	cur->next = removed->next;
+	if (removed == p->tail)
+		p->tail = cur;
+	free(removed);
+	p->len--;
 }
 void l_print(List *p)
 {
@@ -147,7 +133,7 @@ void l_print(List *p)
 
 	while (cur != NULL)
 	{
-		printf("%s\n", cur->stu.id);
+		printf("%s\n", cur->x.id);
 		cur = cur->next;
 	}
 }
@@ -157,7 +143,7 @@ Elm *l_search(List *p, const char id[])
 
 	while (cur != NULL)
 	{
-		if (strcmp(cur->stu.id, id) == 0)
+		if (strcmp(cur->x.id, id) == 0)
 			return cur;
 		cur = cur->next;
 	}
